@@ -12,7 +12,7 @@
   #inhalt img{position:absolute;left:0;top:0;user-select:none;-webkit-user-drag:none;transition:opacity .35s}
   #leiste{position:absolute;left:0;right:0;bottom:0;height:64px;background:#1d1d1d;display:flex;align-items:center;gap:10px;padding:0 14px;box-sizing:border-box}
   #datum{font-size:20px;font-weight:600;min-width:190px}
-  @media (max-width:900px){#datum{font-size:16px;min-width:150px}#tempo,#info{display:none}#leiste{gap:6px;padding:0 8px}button{padding:8px 12px}}
+  @media (max-width:900px){#datum{font-size:16px;min-width:150px}#tempo{display:none}#leiste{gap:6px;padding:0 8px}button{padding:8px 12px}}
   @media (pointer:coarse){#hilfe{display:none}}
   #regler{touch-action:pan-x}
   @media (max-width:600px){#zurueck,#vor,#spiel{min-width:52px;height:44px;font-size:18px}#buehne{bottom:calc(100px + env(safe-area-inset-bottom))}#leiste{padding-bottom:env(safe-area-inset-bottom);height:calc(100px + env(safe-area-inset-bottom));flex-wrap:wrap;align-content:center;row-gap:8px}#regler{flex:1 1 100%;order:5}#springe{display:none}#datum{min-width:0}}
@@ -63,7 +63,8 @@ function zeige(i){
   document.getElementById('info').textContent=(i+1)+'/'+TAGE.length;
   document.getElementById('springe').value=TAGE[i].datum;
   const hinten=imgs[1-vorn], neu=new Image(); neu.src=url(i);
-  const tausch=()=>{ if(idx!==i)return;
+  const info=document.getElementById('info'); info.textContent=(i+1)+'/'+TAGE.length+' · lädt …';
+  const tausch=()=>{ if(idx!==i)return; info.textContent=(i+1)+'/'+TAGE.length;
     if(e.gruppe!==gruppe){ gruppe=e.gruppe; const L=LEINWAENDE[gruppe]; LEINWAND={breite:L.b,hoehe:L.h}; imgs[vorn].style.opacity=0; gesamt(); }
     platziere(hinten,e); hinten.src=neu.src; hinten.style.opacity=1; imgs[vorn].style.opacity=0; vorn=1-vorn; };
   if(neu.complete) tausch(); else neu.onload=tausch;
@@ -107,6 +108,7 @@ window.addEventListener('resize',()=>{if(gruppe>=0)gesamt();});
 
 addEventListener('scroll',()=>{if(scrollX||scrollY)scrollTo(0,0)});
 zeige(0);
+setTimeout(()=>{document.getElementById('hilfe').style.display='none';},8000);
 </script>
 <!-- mobil-v2 -->
 <script>['gesturestart','gesturechange','gestureend'].forEach(function(t){document.addEventListener(t,function(e){e.preventDefault()},{passive:false})});document.addEventListener('touchmove',function(e){if(e.scale&&e.scale!==1)e.preventDefault()},{passive:false});</script>
