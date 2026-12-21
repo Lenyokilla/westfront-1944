@@ -41,7 +41,7 @@
   </select>
   <span id="info"></span>
 </div>
-<script src="tage.js"></script>
+<script>const STAND="2";document.write('<script src="tage.js?v='+STAND+'"><\/script>');</script>
 <script>
 const WT=["So","Mo","Di","Mi","Do","Fr","Sa"], MON=["Jan.","Feb.","März","Apr.","Mai","Juni","Juli","Aug.","Sep.","Okt.","Nov.","Dez."];
 const buehne=document.getElementById('buehne'), inhalt=document.getElementById('inhalt');
@@ -49,7 +49,7 @@ const imgs=[document.getElementById('a'),document.getElementById('b')];
 let vorn=0, idx=0, spielt=null, z=1, tx=0, ty=0;
 const regler=document.getElementById('regler'); regler.max=TAGE.length-1;
 const cache={};
-function url(i){return 'tage/'+TAGE[i].datei;}
+function url(i){return 'tage/'+TAGE[i].datei+'?v='+STAND;}
 function vorladen(i){ if(i<0||i>=TAGE.length||cache[i])return; const im=new Image(); im.src=url(i); cache[i]=im;
   const k=Object.keys(cache); if(k.length>12){for(const j of k){if(Math.abs(j-idx)>5){cache[j].onload=null;cache[j].src='';delete cache[j];}}} }
 function schoen(d){const t=new Date(d+'T12:00:00'); return WT[t.getDay()]+', '+t.getDate()+'. '+MON[t.getMonth()]+' '+t.getFullYear();}
