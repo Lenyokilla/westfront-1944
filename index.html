@@ -98,6 +98,12 @@ buehne.addEventListener('pointermove',e=>{ if(!zeiger.has(e.pointerId))return;
 function los(e){zeiger.delete(e.pointerId); pinch=null; if(!zeiger.size)buehne.classList.remove('zieht');}
 buehne.addEventListener('pointerup',los); buehne.addEventListener('pointercancel',los);
 buehne.addEventListener('dblclick',gesamt);
+// mac-pinch-v5: Trackpad-Zoom in Safari (Gesten-Ereignisse); auf iPhone/iPad übernimmt die Zeiger-Logik
+let gs=1;
+buehne.addEventListener('gesturestart',e=>{e.preventDefault(); gs=1;});
+buehne.addEventListener('gesturechange',e=>{e.preventDefault(); if(zeiger.size>=2)return; const r=buehne.getBoundingClientRect(); const mx=e.clientX-r.left,my=e.clientY-r.top;
+  const nz=Math.max(0.05,Math.min(8,z*e.scale/gs)); gs=e.scale; tx=mx-(mx-tx)*nz/z; ty=my-(my-ty)*nz/z; z=nz; anwenden();});
+buehne.addEventListener('gestureend',e=>e.preventDefault());
 function spiel(){ if(spielt){clearInterval(spielt);spielt=null;document.getElementById('spiel').textContent='▶︎';return;}
   document.getElementById('spiel').textContent='❚❚';
   spielt=setInterval(()=>{ if(idx>=TAGE.length-1){spiel();return;} zeige(idx+1); },+document.getElementById('tempo').value); }
