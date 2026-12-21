@@ -51,7 +51,7 @@ const regler=document.getElementById('regler'); regler.max=TAGE.length-1;
 const cache={};
 function url(i){return 'tage/'+TAGE[i].datei;}
 function vorladen(i){ if(i<0||i>=TAGE.length||cache[i])return; const im=new Image(); im.src=url(i); cache[i]=im;
-  const k=Object.keys(cache); if(k.length>12){for(const j of k){if(Math.abs(j-idx)>5)delete cache[j];}} }
+  const k=Object.keys(cache); if(k.length>12){for(const j of k){if(Math.abs(j-idx)>5){cache[j].onload=null;cache[j].src='';delete cache[j];}}} }
 function schoen(d){const t=new Date(d+'T12:00:00'); return WT[t.getDay()]+', '+t.getDate()+'. '+MON[t.getMonth()]+' '+t.getFullYear();}
 let gruppe=-1, LEINWAND={breite:1,hoehe:1};
 function platziere(im,e){im.style.left=e.x+'px'; im.style.top=e.y+'px'; im.style.width=e.b+'px'; im.style.height=e.h+'px';}
@@ -62,13 +62,21 @@ function zeige(i){
   document.getElementById('datum').title=e.sicher?'':'Datum nicht aus dem Kartentitel gelesen, sondern geschätzt';
   document.getElementById('info').textContent=(i+1)+'/'+TAGE.length;
   document.getElementById('springe').value=TAGE[i].datum;
-  const hinten=imgs[1-vorn], neu=new Image(); neu.src=url(i);
-  const info=document.getElementById('info'); info.textContent=(i+1)+'/'+TAGE.length+' · lädt …';
-  const tausch=()=>{ if(idx!==i)return; info.textContent=(i+1)+'/'+TAGE.length;
+  document.getElementById('info').textContent=(i+1)+'/'+TAGE.length+' · lädt …';
+  planeLaden(i);
+}
+// laden-v4: beim schnellen Blättern nur den Tag laden, auf dem man stehen bleibt
+let ladeT=0, letzteZeige=0, offen=null;
+function planeLaden(i){ clearTimeout(ladeT); const n=Date.now(), schnell=!spielt&&n-letzteZeige<350; letzteZeige=n; ladeT=setTimeout(()=>lade(i), schnell?250:0); }
+function lade(i){ if(idx!==i)return; const e=TAGE[i];
+  if(offen&&offen.i!==i){offen.im.onload=null; offen.im.src=''; delete cache[offen.i];}
+  const hinten=imgs[1-vorn]; let neu=cache[i]; if(!neu){neu=new Image(); neu.src=url(i);} offen={i,im:neu};
+  const info=document.getElementById('info');
+  const tausch=()=>{ offen=null; if(idx!==i)return; info.textContent=(i+1)+'/'+TAGE.length;
     if(e.gruppe!==gruppe){ gruppe=e.gruppe; const L=LEINWAENDE[gruppe]; LEINWAND={breite:L.b,hoehe:L.h}; imgs[vorn].style.opacity=0; gesamt(); }
-    platziere(hinten,e); hinten.src=neu.src; hinten.style.opacity=1; imgs[vorn].style.opacity=0; vorn=1-vorn; };
-  if(neu.complete) tausch(); else neu.onload=tausch;
-  for(let d=1;d<=3;d++){vorladen(i+d);vorladen(i-d);}
+    platziere(hinten,e); hinten.src=neu.src; hinten.style.opacity=1; imgs[vorn].style.opacity=0; vorn=1-vorn; 
+    for(let d=1;d<=2;d++){vorladen(i+d);vorladen(i-d);} };
+  if(neu.complete&&neu.naturalWidth) tausch(); else neu.onload=tausch;
 }
 function anwenden(){inhalt.style.transform=`translate(${tx}px,${ty}px) scale(${z})`;}
 function gesamt(){const r=buehne.getBoundingClientRect(); z=Math.min(r.width/LEINWAND.breite,r.height/LEINWAND.hoehe);
