@@ -41,7 +41,7 @@
   </select>
   <span id="info"></span>
 </div>
-<script>const STAND="2";document.write('<script src="tage.js?v='+STAND+'"><\/script>');</script>
+<script>const STAND="3";document.write('<script src="tage.js?v='+STAND+'"><\/script>');</script>
 <script>
 const WT=["So","Mo","Di","Mi","Do","Fr","Sa"], MON=["Jan.","Feb.","März","Apr.","Mai","Juni","Juli","Aug.","Sep.","Okt.","Nov.","Dez."];
 const buehne=document.getElementById('buehne'), inhalt=document.getElementById('inhalt');
@@ -79,8 +79,9 @@ function lade(i){ if(idx!==i)return; const e=TAGE[i];
   if(neu.complete&&neu.naturalWidth) tausch(); else neu.onload=tausch;
 }
 function anwenden(){inhalt.style.transform=`translate(${tx}px,${ty}px) scale(${z})`;}
-function gesamt(){const r=buehne.getBoundingClientRect(); z=Math.min(r.width/LEINWAND.breite,r.height/LEINWAND.hoehe);
-  tx=(r.width-LEINWAND.breite*z)/2; ty=(r.height-LEINWAND.hoehe*z)/2; anwenden();}
+// Gesamtansicht = aktuelles Tagesblatt einpassen (die Leinwand ist viel größer als ein Blatt)
+function gesamt(){const r=buehne.getBoundingClientRect(); const e=TAGE[idx];
+  z=Math.min(r.width/e.b,r.height/e.h); tx=(r.width-e.b*z)/2-e.x*z; ty=(r.height-e.h*z)/2-e.y*z; anwenden();}
 buehne.addEventListener('wheel',e=>{e.preventDefault(); const r=buehne.getBoundingClientRect(); const mx=e.clientX-r.left,my=e.clientY-r.top;
   const f=Math.exp(-e.deltaY*0.0015); const nz=Math.max(0.05,Math.min(8,z*f)); tx=mx-(mx-tx)*nz/z; ty=my-(my-ty)*nz/z; z=nz; anwenden();},{passive:false});
 // Maus und Finger (Ziehen, Zwei-Finger-Zoom, Doppeltipp = Gesamtansicht)
