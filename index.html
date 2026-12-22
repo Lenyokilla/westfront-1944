@@ -19,7 +19,7 @@
 <a id="heim" href="https://lenyokilla.github.io/ostfront-1941/">⌂ Übersicht</a>
 <div id="hilfe">Lagekarten HQ 12th Army Group (Library of Congress) · ← → Tag · Leertaste Abspielen · Mausrad Zoom · Ziehen verschieben · Doppelklick Gesamtansicht</div>
 <script>const STAND="3";document.write('<script src="tage.js?v='+STAND+'"><\/script>');</script>
-<script src="zeitleiste.js?v=3"></script>
+<script src="zeitleiste.js?v=4"></script>
 <script>
 const buehne=document.getElementById('buehne'), inhalt=document.getElementById('inhalt');
 const imgs=[document.getElementById('a'),document.getElementById('b')];
@@ -87,15 +87,6 @@ addEventListener('scroll',()=>{if(scrollX||scrollY)scrollTo(0,0)});
 zeige(0);
 setTimeout(()=>{document.getElementById('hilfe').style.display='none';},8000);
 </script>
-<!-- mobil-v2 -->
-<script>['gesturestart','gesturechange','gestureend'].forEach(function(t){document.addEventListener(t,function(e){e.preventDefault()},{passive:false})});document.addEventListener('touchmove',function(e){if(e.scale&&e.scale!==1)e.preventDefault()},{passive:false});</script>
-<script>/* mobil-v3: Safari-Seitenzoom sicher sperren und notfalls zuruecksetzen */(function(){
-var mv=document.querySelector('meta[name=viewport]'),orig=mv?mv.content:'';
-function zurueck(){if(!mv||!window.visualViewport||visualViewport.scale<1.01)return;mv.content=orig.replace('maximum-scale=1','maximum-scale=1.0');setTimeout(function(){mv.content=orig},60);}
-document.addEventListener('touchstart',function(e){if(e.touches.length>1)e.preventDefault();},{passive:false});
-document.addEventListener('touchmove',function(e){if(e.touches.length>1||(e.scale&&e.scale!==1))e.preventDefault();},{passive:false});
-document.addEventListener('touchend',function(){setTimeout(zurueck,30);});
-if(window.visualViewport)visualViewport.addEventListener('resize',zurueck);
-})();</script>
+<!-- Zoom-Sperre für iPhone/iPad: siehe zeitleiste.js -->
 </body>
 </html>
